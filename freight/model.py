@@ -22,13 +22,17 @@ def _drivers(f: pd.DataFrame) -> np.ndarray:
     w = f.weight.to_numpy()
     kind = [(f.equipment == e).to_numpy(float) for e in EQUIPMENT]
     ramp = f.ramp.to_numpy()
+    # Distance, truck type and weight.
     columns = [np.ones(len(f)), d, d**2, d**3, *kind, w / 1e4]
     columns += [np.maximum(w - knot, 0) / 1e4 for knot in WEIGHT_KNOTS]
+    # The market: its smooth part, its sudden jumps, and this load's own difference.
     for name in ("market_smooth", "market_jump", "market_load"):
         market = f[name].to_numpy()
         columns += [market, market * d]
+    # Time: the yearly rise, the climb at each quarter end, and the day of the week.
     columns += [f.trend.to_numpy(), ramp, *(k * ramp for k in kind)]
     columns += [(f.date.dt.dayofweek == i).to_numpy(float) for i in range(1, 7)]
+    # Place on the map, which also prices cities the model has never seen.
     for side in ("pickup", "delivery"):
         lat, lon = f[f"{side}_lat"].to_numpy() / 10 - 3.6, f[f"{side}_lon"].to_numpy() / 10 + 9.1
         columns += [lat, lon, lat * lon, lat**2, lon**2]
