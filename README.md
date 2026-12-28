@@ -2,7 +2,11 @@
 
 This is my solution for the Spotter Machine Learning Engineer assessment. We get 48,000 truck loads from January to October 2025 with their prices, and we have to predict the price of 12,000 loads in November and December.
 
-My final model is wrong by about **3.59% ($83)** on average when it predicts two months ahead. It is not XGBoost. It is a simple model that adds up the things that make a price go up or down, and I will explain below why it won.
+My final model is wrong by about **3.59% ($83)** on average when it is trained on past months and tested on the next two.
+
+One thing to know about this number: the model never sees any price from the test months, but it does see the daily market index for those months. Spotter gives us that index for November and December also, so my test matches the task. It is not a forecast made only from what was known in October. In real life the market index would have to be predicted first, and the error would probably be higher.
+
+The model is not XGBoost. It is a simple model that adds up the things that make a price go up or down, and I will explain below why it won.
 
 I built this together with Claude Code. I also looked at what other people did for this same assessment. I have written about both honestly below.
 
@@ -59,7 +63,7 @@ The problem here is that prices keep rising through the year. A tree model learn
 
 My model learns the rise itself, which is about 7% a year. So when it goes into a new month it continues the rise. It also learns that prices climb in the last five weeks of each quarter and then drop back.
 
-I did not want to just believe this, so we tested it. Every model was trained on the past and had to predict the next two months, three times.
+I did not want to just believe this, so we tested it. Every model was trained on the past and had to predict the next two months, three times. All of them, except the typical price per mile, got the same market index for the test months.
 
 | Model | Average error, all loads | Average error, normal loads |
 |---|---|---|
@@ -98,7 +102,7 @@ This is the price for one fixed load from Lexington to Fort Wayne. It goes from 
 
 - The climb at the end of the quarter happened in March, June and September. I am assuming it will happen in December also. If it does not, the price on 31 December would be about $864.
 - I looked at all ten months before deciding the final model, so my test on September and October is not completely untouched.
-- The December market level comes from the file we were given. In real life we would have to predict that too.
+- The market level for the test months and for December comes from the files we were given. To find a sudden market jump, the code also looks at the index for up to six days after it. In real life we would not have those days yet.
 - On accuracy, the top solutions are basically tied. On all loads HusnainTorch reports 3.65% and I get 3.59%. Our tests may not be exactly the same, so I would not call that a win.
 
 I am not a perfect engineer and I still have a lot to learn. But this project taught me that the popular model is not always the right one, and that testing an idea and throwing it away is also progress.
