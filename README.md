@@ -10,6 +10,8 @@ The model is not XGBoost. It is a simple model that adds up the things that make
 
 I built this together with Claude Code. I also looked at what other people did for this same assessment. I have written about both honestly below.
 
+If you want to see it with charts, open the [walkthrough notebook in Google Colab](https://colab.research.google.com/github/NeetigyaShah/freight-rate-prediction/blob/main/walkthrough.ipynb). Everything is already there, so you do not have to run anything.
+
 ## How to run it
 
 ```bash
@@ -114,6 +116,7 @@ I am not a perfect engineer and I still have a lot to learn. But this project ta
 - `predict.py` makes the final predictions
 - `backtest.py` has all the model tests, and the diesel, holiday, weather and `quote_signal` tests
 - `validation_predictions.csv` has the 12,000 predictions
+- `walkthrough.ipynb` explains the whole project with charts
 - `report.docx` is the report
 - `data/clean/` has the cleaned data, and the original data is not changed
 
